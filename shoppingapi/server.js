@@ -1,90 +1,3 @@
-// const express = require("express");
-// const mongoose = require("mongoose");
-// const cors = require("cors");
-// const bodyParser = require("body-parser");
-
-// const app = express();
-// app.use(cors());
-// app.use(bodyParser.json());
-
-// // ✅ Connect to MongoDB
-// mongoose.connect("mongodb://127.0.0.1:27017/shoppingapi", {
-//   useNewUrlParser: true,
-//   useUnifiedTopology: true,
-// })
-// .then(() => console.log("✅ Connected to MongoDB"))
-// .catch(err => console.error("❌ MongoDB Connection Error:", err));
-
-// // ✅ Define Schema & Model
-// const productSchema = new mongoose.Schema({
-//   _id: Number,
-//   pName: String,
-//   pPrice: Number,
-//   pBrand: String,
-//   pIsInStock: Boolean,
-// });
-
-// const Product = mongoose.model("productList", productSchema, "productList"); 
-// // 👆 third arg fixes collection name
-
-// // ✅ Routes
-
-// // Get all products
-// app.get("/products", async (req, res) => {
-//   try {
-//     const products = await Product.find();
-//     res.json(products);
-//   } catch (err) {
-//     res.status(500).send(err);
-//   }
-// });
-
-// // Add new product
-// app.post("/products", async (req, res) => {
-//   try {
-//     const newProduct = new Product(req.body);
-//     await newProduct.save();
-//     res.json({ message: "Product added successfully!" });
-//   } catch (err) {
-//     res.status(500).send(err);
-//   }
-// });
-
-// // Update product by ID
-// app.put("/products/:id", async (req, res) => {
-//   try {
-//     const updated = await Product.findByIdAndUpdate(
-//       req.params.id,
-//       req.body,
-//       { new: true }
-//     );
-//     if (!updated) return res.status(404).json({ message: "Product not found" });
-//     res.json({ message: "Product updated successfully!", product: updated });
-//   } catch (err) {
-//     res.status(500).send(err);
-//   }
-// });
-
-// // Delete product by ID
-// app.delete("/products/:id", async (req, res) => {
-//   try {
-//     const deleted = await Product.findByIdAndDelete(req.params.id);
-//     if (!deleted) return res.status(404).json({ message: "Product not found" });
-//     res.json({ message: "Product deleted successfully!" });
-//   } catch (err) {
-//     res.status(500).send(err);
-//   }
-// });
-
-// // Start server
-// const PORT = 3000;
-// app.listen(PORT, () => {
-//   console.log(`🚀 Server running on http://localhost:${PORT}`);
-// });
-
-
-
-
 const express = require("express");
 const bodyParser = require("body-parser");
 const cors = require("cors");
@@ -95,7 +8,8 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // ✅ MongoDB Connection
-const uri = "mongodb://127.0.0.1:27017";
+const uri = "mongodb+srv://devika:Password%401234@lekha-cluster.global.mongocluster.cosmos.azure.com/?tls=true&authMechanism=SCRAM-SHA-256&retrywrites=false&maxIdleTimeMS=120000";
+// const uri = "mongodb+srv://devika:My%40Secure%2FPassword@lekha-cluster.global.mongocluster.cosmos.azure.com/?tls=true&authMechanism=SCRAM-SHA-256&retrywrites=false&maxIdleTimeMS=120000";
 const client = new MongoClient(uri);
 
 let db, productsCollection;
